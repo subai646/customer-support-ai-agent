@@ -1,0 +1,27 @@
+{
+  "japan": [
+    {"id": "JP-5GB",  "name": "Japan 5GB",  "data": "5GB",  "days": 15, "price": 15.99, "network": "NTT Docomo", "speed": "4G/LTE"},
+    {"id": "JP-10GB", "name": "Japan 10GB", "data": "10GB", "days": 30, "price": 24.99, "network": "NTT Docomo", "speed": "4G/LTE"},
+    {"id": "JP-20GB", "name": "Japan 20GB", "data": "20GB", "days": 30, "price": 39.99, "network": "NTT Docomo", "speed": "4G/LTE"}
+  ],
+  "europe": [
+    {"id": "EU-3GB",  "name": "Europe 3GB",  "data": "3GB",  "days": 30, "price": 12.99, "network": "Multiple carriers", "speed": "4G/LTE",  "countries": 36},
+    {"id": "EU-10GB", "name": "Europe 10GB", "data": "10GB", "days": 30, "price": 22.99, "network": "Multiple carriers", "speed": "4G/LTE",  "countries": 36},
+    {"id": "EU-20GB", "name": "Europe 20GB", "data": "20GB", "days": 30, "price": 34.99, "network": "Multiple carriers", "speed": "4G/5G",   "countries": 36}
+  ],
+  "usa": [
+    {"id": "US-5GB",  "name": "USA 5GB",       "data": "5GB",       "days": 15, "price": 13.99, "network": "T-Mobile", "speed": "4G/LTE"},
+    {"id": "US-10GB", "name": "USA 10GB",      "data": "10GB",      "days": 30, "price": 22.99, "network": "T-Mobile", "speed": "4G/LTE"},
+    {"id": "US-UNL",  "name": "USA Unlimited", "data": "Unlimited", "days": 30, "price": 39.99, "network": "T-Mobile", "speed": "4G/LTE"}
+  ],
+  "uk": [
+    {"id": "UK-2GB",  "name": "UK 2GB",  "data": "2GB",  "days": 7,  "price": 8.99,  "network": "EE", "speed": "4G/5G"},
+    {"id": "UK-5GB",  "name": "UK 5GB",  "data": "5GB",  "days": 30, "price": 15.99, "network": "EE", "speed": "4G/5G"},
+    {"id": "UK-10GB", "name": "UK 10GB", "data": "10GB", "days": 30, "price": 24.99, "network": "EE", "speed": "4G/5G"}
+  ],
+  "australia": [
+    {"id": "AU-3GB",  "name": "Australia 3GB",  "data": "3GB",  "days": 15, "price": 14.99, "network": "Optus", "speed": "4G/LTE"},
+    {"id": "AU-5GB",  "name": "Australia 5GB",  "data": "5GB",  "days": 30, "price": 19.99, "network": "Optus", "speed": "4G/LTE"},
+    {"id": "AU-10GB", "name": "Australia 10GB", "data": "10GB", "days": 30, "price": 29.99, "network": "Optus", "speed": "4G/LTE"}
+  ]
+}

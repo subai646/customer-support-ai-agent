@@ -1,0 +1,57 @@
+{
+  "WH-100001": {
+    "plan": "Japan 5GB / 15 days",
+    "destination": "Japan",
+    "data_total_gb": 5,
+    "data_used_gb": 0,
+    "price_paid": 15.99,
+    "currency": "GBP",
+    "purchase_date": "2026-11-28",
+    "status": "delivered",
+    "esim_status": "not_installed"
+  },
+  "WH-100002": {
+    "plan": "Europe 3GB / 30 days",
+    "destination": "Europe",
+    "data_total_gb": 3,
+    "data_used_gb": 1.2,
+    "price_paid": 12.99,
+    "currency": "GBP",
+    "purchase_date": "2026-11-01",
+    "status": "delivered",
+    "esim_status": "installed"
+  },
+  "WH-100003": {
+    "plan": "USA 10GB / 30 days",
+    "destination": "USA",
+    "data_total_gb": 10,
+    "data_used_gb": 0,
+    "price_paid": 24.99,
+    "currency": "GBP",
+    "purchase_date": "2026-11-25",
+    "status": "delivered",
+    "esim_status": "not_installed"
+  },
+  "WH-100004": {
+    "plan": "UK 2GB / 7 days",
+    "destination": "UK",
+    "data_total_gb": 2,
+    "data_used_gb": 1.8,
+    "price_paid": 8.99,
+    "currency": "GBP",
+    "purchase_date": "2026-10-01",
+    "status": "delivered",
+    "esim_status": "installed"
+  },
+  "WH-100005": {
+    "plan": "Australia 5GB / 15 days",
+    "destination": "Australia",
+    "data_total_gb": 5,
+    "data_used_gb": 0,
+    "price_paid": 19.99,
+    "currency": "GBP",
+    "purchase_date": "2026-12-04",
+    "status": "processing",
+    "esim_status": "pending"
+  }
+}

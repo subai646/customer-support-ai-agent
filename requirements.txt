@@ -1,0 +1,17 @@
+anthropic
+langchain
+langchain-anthropic
+langchain-chroma
+langchain-community
+langchain-huggingface
+langgraph
+chromadb
+sentence-transformers
+pypdf
+docx2txt
+beautifulsoup4
+requests
+python-dotenv
+streamlit
+fastapi
+uvicorn[standard]

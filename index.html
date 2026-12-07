@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Prototype</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f0f4f8;
+      color: #333;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #2c5282;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    button {
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      background-color: #3182ce;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #2b6cb0;
+    }
+
+    #message {
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      color: #276749;
+      font-weight: bold;
+      min-height: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello from my first prototype</h1>
+  <button onclick="showMessage()">Click me!</button>
+  <p id="message"></p>
+
+  <script>
+    function showMessage() {
+      document.getElementById('message').textContent = 'You clicked the button! Great job!';
+    }
+  </script>
+</body>
+</html>

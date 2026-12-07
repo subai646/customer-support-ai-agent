@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+shared/rag/vector_store/*
+!shared/rag/vector_store/.gitkeep
+design-ref/
+
+.claude/
