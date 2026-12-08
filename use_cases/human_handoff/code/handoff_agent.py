@@ -12,7 +12,7 @@ What it does:
   2. Logs the reason + summary to the console (simulates ticket creation)
   3. Tells the customer what has been shared with the human agent
 
-Prompts live in ../prompts/*.md.
+Prompts live in the ../prompts/ prompt file.
 """
 
 from langchain_anthropic import ChatAnthropic

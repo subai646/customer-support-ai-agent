@@ -10,7 +10,7 @@ Difference from the fixed-step flows:
   - If the customer gives an order ID, Claude calls the tool immediately
   - If not, Claude asks for it naturally in conversation
 
-System prompt lives in ../prompts/system.md.
+System prompt lives in the ../prompts/ prompt file.
 """
 
 from langchain_anthropic import ChatAnthropic

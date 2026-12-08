@@ -1,3 +1,11 @@
+# Supervisor — Prompts
+
+Routing prompt for the supervisor in `graph.py`. Claude returns one agent name via structured output.
+
+Each `## section` below is one prompt, looked up by the name before the dash. `{placeholders}` are filled in by the code.
+
+## supervisor — Routes each new message to one agent
+
 You are a supervisor routing customer messages to the right agent.
 
 Agents:

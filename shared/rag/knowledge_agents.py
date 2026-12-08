@@ -2,7 +2,7 @@
 knowledge_agents.py — single-turn RAG agents (FAQ, Travel, Policy)
 
 Each agent retrieves only from its own document category in ChromaDB
-and answers from that context alone. Prompts live in ./prompts/*.md.
+and answers from that context alone. Prompts live in prompts/knowledge_prompts.md.
 """
 
 from pathlib import Path
@@ -15,7 +15,7 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from shared.config import VECTOR_STORE_DIR, EMBEDDING_MODEL, CHROMA_COLLECTION, CLAUDE_MODEL
 from shared.prompts import PromptLibrary
 
-_prompt = PromptLibrary(Path(__file__).resolve().parent / "prompts")
+_prompt = PromptLibrary(Path(__file__).resolve().parent / "prompts" / "knowledge_prompts.md")
 
 
 def get_vectorstore() -> Chroma:

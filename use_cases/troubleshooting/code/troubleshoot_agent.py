@@ -8,7 +8,7 @@ Flow:
   Step 3  Restart the device
   After step 3 still unresolved → escalate to human with steps summary
 
-Customer-facing wording lives in ../prompts/*.md.
+Customer-facing wording lives in the ../prompts/ prompt file.
 """
 
 from langchain_core.messages import AIMessage

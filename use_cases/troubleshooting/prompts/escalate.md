@@ -1,1 +1,0 @@
-I've walked you through all the standard steps and your eSIM is still not connecting. I'm escalating this to a human agent who can investigate further — I've shared a full summary of what we tried with them.

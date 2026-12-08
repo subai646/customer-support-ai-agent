@@ -39,7 +39,7 @@ from use_cases.plan_recommendation.code.plan_rec_agent import plan_rec_agent
 from use_cases.order_status.code.order_status_agent import order_status_node
 from use_cases.human_handoff.code.handoff_agent import handoff_agent
 
-_prompt = PromptLibrary(Path(__file__).resolve().parent / "prompts")
+_prompt = PromptLibrary(Path(__file__).resolve().parent / "prompts" / "supervisor_prompts.md")
 
 
 # ---------------------------------------------------------------------------

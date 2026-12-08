@@ -11,7 +11,7 @@ Steps:
        Outside 14 days               → escalate to human (never decline)
        Technical failure claim       → escalate to human (never decline)
 
-Customer-facing wording lives in ../prompts/*.md.
+Customer-facing wording lives in the ../prompts/ prompt file.
 """
 
 import re

@@ -6,7 +6,7 @@ Flow:
   2. Fetch plans from the catalogue
   3. Ask Claude to recommend 2–3 options based on the conversation context
 
-Prompts live in ../prompts/*.md.
+Prompts live in the ../prompts/ prompt file.
 """
 
 from langchain_anthropic import ChatAnthropic
