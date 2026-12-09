@@ -34,7 +34,8 @@ CHUNK_OVERLAP = 50
 DOC_CATEGORIES = {
     "01-company-and-plans.pdf": "policy",
     "02-esim-install-and-troubleshooting.docx": "faq",
-    "04-faq-and-coverage.docx": "faq",
+    "03-refund-and-cancellation-policy.pdf": "policy",
+    "04-faq-and-coverage.docx": "travel",
     "05-device-compatibility.pdf": "faq",
 }
 
