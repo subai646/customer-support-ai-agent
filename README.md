@@ -157,6 +157,32 @@ All commands run from the repository root. Other ways to run it:
 
 ---
 
+## Evaluation and release gate
+
+Every flow has a test set of customer conversations in [`evals/`](evals/). A flow ships only when its scenarios pass, and the suite runs on every push ([Evals workflow](.github/workflows/evals.yml)).
+
+```bash
+pip install -r requirements-dev.txt
+python evals/scorecard.py          # rules decided in code: no API key needed
+python evals/routing_eval.py       # supervisor routing with Claude: needs ANTHROPIC_API_KEY
+```
+
+| Flow | Scenarios | What they check | Gate |
+|---|---|---|---|
+| Refund (UC-1) | 10 | Asks for order ID and reason once, full refund in window, outside window or technical claim goes to a person, **no outcome ever declines** | 100% |
+| eSIM troubleshooting (UC-2) | 12 | Steps in order, hands off after 3 failed steps with a summary, "still not working" is never read as fixed | 100% |
+| Plan recommendation (UC-3) | 10 | Finds the destination as a whole word, asks when it is missing, catalogue covers every destination | 100% |
+| Order status (UC-4) | 4 | Lookup tolerates case and spaces, unknown IDs ask the customer to check, **the agent's only tool is read-only** | 100% |
+| Supervisor routing | 28 labelled messages | Each message reaches the right flow, including a prompt-injection attempt | 90% overall, 80% per flow |
+
+**What the first run caught.** Writing these scenarios found four real bugs, now fixed, each with a regression test:
+1. A customer who sent the order ID in a separate message was never asked the refund reason.
+2. "Still not working" contains the word "working", so troubleshooting closed the case as fixed.
+3. "Data usage" was read as the destination "USA".
+4. The plan flow matched destinations from its own question ("We cover Japan, Europe..."), so it always picked Japan.
+
+---
+
 ## Product decisions
 
 - **The agent never says "no" to money.** Clear refunds are approved automatically. Anything borderline goes to a human with context. A wrong denial costs more trust than a short wait for a person.
@@ -171,7 +197,7 @@ All commands run from the repository root. Other ways to run it:
 
 This is a prototype, not a production system. What I would add next:
 
-- **Evaluation and release gate.** A fixed test set per flow, scored for accuracy, grounding and safety (LLM-as-a-judge plus exact checks on refund decisions), with a flow released only when it clears every threshold.
+- **LLM-as-a-judge.** Score the wording of RAG answers and handoff briefs for grounding and tone, on top of today's exact checks on decisions and routing.
 - **Live demo.** A hosted version, so the agent can be tried without installing it.
 - **Production data.** Real order and plan APIs in place of the JSON fixtures, and persistent sessions in place of in-memory state.
 

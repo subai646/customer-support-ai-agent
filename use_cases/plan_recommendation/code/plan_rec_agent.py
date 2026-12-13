@@ -9,6 +9,8 @@ Flow:
 Prompts live in the ../prompts/ prompt file.
 """
 
+import re
+
 from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import AIMessage, SystemMessage, HumanMessage
 
@@ -23,10 +25,15 @@ _DBG = {"agent_name": "Plan Recommendation Agent", "docs": [], "tools": ["fake_p
 
 
 def _find_destination(messages: list) -> str | None:
-    full_text = " ".join(m.content.lower() for m in messages)
-    for dest in SUPPORTED_DESTINATIONS:
-        if dest in full_text:
-            return dest
+    """Latest destination the customer named, matched as a whole word
+    (so "usage" is not read as "usa")."""
+    for msg in reversed(messages):
+        if msg.type != "human":
+            continue
+        text = msg.content.lower()
+        for dest in SUPPORTED_DESTINATIONS:
+            if re.search(rf"\b{dest}\b", text):
+                return dest
     return None
 
 
