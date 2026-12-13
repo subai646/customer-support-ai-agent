@@ -43,8 +43,14 @@ def _find_order_id(messages: list) -> str | None:
     return None
 
 
-def _human_count(messages: list) -> int:
-    return sum(1 for m in messages if m.type == "human")
+def _reason_already_asked(messages: list, order_id: str) -> bool:
+    """True once the agent has asked for the refund reason for this order.
+
+    Counting customer turns is not enough: a customer who says "I want a
+    refund" and then sends the order ID on its own would skip the question.
+    """
+    marker = f"Found your order **{order_id}**"
+    return any(m.type == "ai" and marker in m.content for m in messages)
 
 
 def refund_agent(state: dict) -> dict:
@@ -83,7 +89,7 @@ def refund_agent(state: dict) -> dict:
         }
 
     # Step 3 — ask for reason once
-    if _human_count(messages) < 2:
+    if not _reason_already_asked(messages, order_id):
         return {
             "messages": [AIMessage(content=_prompt(
                 "ask_reason", order_id=order_id,

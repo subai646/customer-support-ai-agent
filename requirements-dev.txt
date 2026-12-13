@@ -1,0 +1,5 @@
+# Enough to run the evaluation suite without an API key
+langchain-core
+langchain-anthropic
+langgraph
+pytest

@@ -25,7 +25,16 @@ _STEPS = [
 ]
 _STEP_LABELS  = [label for label, _ in _STEPS]
 _RESOLVED_KW  = ["working", "works", "connected", "fixed", "got it", "great", "perfect", "yes it works", "it works now"]
+_NOT_RESOLVED_KW = ["not", "n't", "dont", "doesnt", "cant", "isnt", "still", "no ", "nope", "same", "disconnect"]
 _HUMAN_KW     = ["speak to", "talk to", "human", "real person", "agent please"]
+
+
+def _is_resolved(text: str) -> bool:
+    """Resolved only on a positive reply. "Still not working" must not count,
+    even though it contains the word "working"."""
+    if any(kw in text for kw in _NOT_RESOLVED_KW):
+        return False
+    return any(kw in text for kw in _RESOLVED_KW)
 
 _DBG = {"agent_name": "Troubleshoot Agent", "docs": [], "tools": []}
 
@@ -52,7 +61,7 @@ def troubleshoot_agent(state: dict) -> dict:
         }
 
     # Check if resolved (only after at least one step was given)
-    if step >= 2 and any(kw in last_msg for kw in _RESOLVED_KW):
+    if step >= 2 and _is_resolved(last_msg):
         return {
             "messages": [AIMessage(content=_prompt("resolved"))],
             "active_agent": "",

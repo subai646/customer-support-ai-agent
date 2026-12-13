@@ -23,8 +23,11 @@ from .order_lookup import lookup_order
 
 _prompt = PromptLibrary.for_module(__file__)
 
+# Read-only tools only: the agent can look an order up but never change it.
+TOOLS = [lookup_order]
+
 _llm        = ChatAnthropic(model=CLAUDE_MODEL)
-_react_app  = create_react_agent(_llm, [lookup_order])
+_react_app  = create_react_agent(_llm, TOOLS)
 
 
 def order_status_node(state: dict) -> dict:
