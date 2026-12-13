@@ -6,7 +6,7 @@ The project is a working prototype: a FastAPI backend, a LangGraph multi-agent g
 
 > All company names, orders, plans and customer data in this repo are invented for the prototype.
 
-Built by **Subhashis Ghatak**, Senior AI Product Manager, as a hands-on prototype. Portfolio: [shubhashishghatak.com/work](https://shubhashishghatak.com/work/) · [LinkedIn](https://www.linkedin.com/in/gsubhashis)
+Built by **Subhashis Ghatak**, Senior AI Product Manager, as a hands-on prototype. Portfolio: [shubhashishghatak.com/work-47jfej](https://shubhashishghatak.com/work-47jfej/) · [LinkedIn](https://www.linkedin.com/in/gsubhashis)
 
 ![Wayhop landing page with the support chat widget open in Demo mode](docs/images/landing-and-chat-widget.png)
 
